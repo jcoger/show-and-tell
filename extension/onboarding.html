@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Set up Show &amp; Tell</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --nt-color-window: #FFFFFF;
+    --nt-color-fill: #F5F5F4;
+    --nt-color-separator: #E3E3E1;
+    --nt-color-label: #1D1D1F;
+    --nt-color-secondary: #6E6E73;
+    --nt-color-on-label: #FFFFFF;
+    --inl-pencil: #2D68B0;
+    --nt-font: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --nt-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+    --nt-font-page: Georgia, 'Times New Roman', serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --nt-color-window: #1C1C1E;
+      --nt-color-fill: #2C2C2E;
+      --nt-color-separator: #3A3A3C;
+      --nt-color-label: #F5F5F7;
+      --nt-color-secondary: #98989D;
+      --nt-color-on-label: #1C1C1E;
+      --inl-pencil: #6AA0E0;
+    }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--nt-color-window); color: var(--nt-color-label); font: 15px/23px var(--nt-font); -webkit-font-smoothing: antialiased; }
+  main { max-width: 648px; margin: 0 auto; padding: 72px 24px 96px; display: flex; flex-direction: column; gap: 40px; }
+  h1 { margin: 0 0 8px; font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -0.01em; }
+  h2 { margin: 0; font-size: 17px; line-height: 24px; font-weight: 600; }
+  p { margin: 0; }
+  .lede { font-size: 17px; line-height: 26px; color: var(--nt-color-secondary); }
+
+  a, button { font-family: var(--nt-font); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--inl-pencil); outline-offset: 2px; }
+  .btn { height: 36px; padding: 0 16px; border: 0; border-radius: 8px; background: var(--nt-color-label); color: var(--nt-color-on-label); font-size: 14px; line-height: 18px; font-weight: 600; cursor: pointer; }
+  .btn:disabled { background: var(--nt-color-fill); color: var(--nt-color-secondary); cursor: default; }
+  .link { font-size: 14px; line-height: 20px; color: var(--nt-color-secondary); text-decoration: underline 1px; text-underline-position: from-font; }
+
+  /* setup steps */
+  .steps { border-bottom: 1px solid var(--nt-color-separator); }
+  .step { display: flex; gap: 16px; padding: 24px 0; border-top: 1px solid var(--nt-color-separator); }
+  .badge { flex: none; width: 24px; height: 24px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font: 12px/24px var(--nt-font-mono); background: var(--nt-color-label); color: var(--nt-color-on-label); }
+  .badge svg { display: none; }
+  .badge svg path { fill: none; stroke: var(--nt-color-label); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .step-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+  .step-body .row { display: flex; align-items: center; gap: 16px; padding-top: 6px; flex-wrap: wrap; }
+  .step-done { display: none; }
+  .step[data-state=waiting] .badge { background: none; box-shadow: inset 0 0 0 1.5px var(--nt-color-separator); color: var(--nt-color-secondary); }
+  .step[data-state=waiting] h2, .step[data-state=waiting] .step-text { color: var(--nt-color-secondary); }
+  .step[data-state=done] { align-items: center; padding: 16px 0; }
+  .step[data-state=done] .step-body { display: none; }
+  .step[data-state=done] .step-done { display: block; }
+  .step[data-state=done] .badge, .checks .badge { background: var(--nt-color-fill); }
+  .step[data-state=done] .badge b { display: none; }
+  .step[data-state=done] .badge svg, .checks .badge svg { display: block; }
+  .step-done { font-size: 15px; line-height: 22px; }
+  .note { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 8px; background: var(--nt-color-fill); font-size: 14px; line-height: 21px; }
+  .note svg { flex: none; margin-top: 3px; }
+  .note svg circle, .note svg path { fill: none; stroke: var(--nt-color-label); stroke-width: 1.4; stroke-linecap: round; }
+  .note svg circle.dot { fill: var(--nt-color-label); stroke: none; }
+
+  /* ready */
+  .checks { border-block: 1px solid var(--nt-color-separator); padding-block: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .checks > div { display: flex; align-items: center; gap: 16px; font-size: 15px; line-height: 22px; }
+  .how { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 28px; }
+  .how li { display: grid; grid-template-columns: 24px 1fr 184px; gap: 16px; align-items: start; }
+  .how .n { font: 13px/24px var(--nt-font-mono); color: var(--nt-color-secondary); }
+  .how .txt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .how .hint { font-size: 14px; line-height: 21px; color: var(--nt-color-secondary); }
+  .pic { background: var(--nt-color-fill); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .pic .fake-btn { height: 32px; border-radius: 7px; display: flex; align-items: center; justify-content: center; background: var(--nt-color-label); color: var(--nt-color-on-label); font-size: 13px; line-height: 16px; font-weight: 600; }
+  .pic .keys { font: 12px/16px var(--nt-font-mono); color: var(--nt-color-secondary); text-align: center; }
+  .pic.talk { gap: 10px; align-items: flex-start; }
+  .pic .target { border: 2px solid var(--inl-pencil); border-radius: 4px; padding: 3px 6px; font: 17px/22px var(--nt-font-page); }
+  .pic .toast { align-self: flex-end; padding: 8px 12px; border-radius: 8px; background: var(--nt-color-label); color: var(--nt-color-on-label); font-size: 13px; line-height: 17px; font-weight: 500; }
+  .pic .prog { font-size: 12px; line-height: 16px; }
+  .pic .bar { height: 4px; border-radius: 2px; background: var(--nt-color-separator); }
+  .pic .bar i { display: block; height: 4px; width: 60%; border-radius: 2px; background: var(--nt-color-label); }
+  .pic.one { justify-content: center; }
+  .foot { border-top: 1px solid var(--nt-color-separator); padding-top: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 21px; color: var(--nt-color-secondary); }
+
+  @media (max-width: 640px) {
+    main { padding: 40px 20px 64px; gap: 32px; }
+    .how li { grid-template-columns: 24px 1fr; }
+    .how .pic { grid-column: 2; max-width: 280px; }
+  }
+</style>
+</head>
+<body><main>
+  <header>
+    <h1 id="title">Set up Show &amp; Tell</h1>
+    <p class="lede" id="lede">Talk through a web page, Control-click what you mean, and hand the notes and screenshots to your coding agent. First, two quick steps you only do once.</p>
+  </header>
+
+  <div class="steps" id="setup">
+    <section class="step" id="step1" data-state="active">
+      <div class="badge"><b>1</b><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></div>
+      <div class="step-body">
+        <h2>Agree to voice recording</h2>
+        <p class="step-text" id="consentText"></p>
+        <div class="row">
+          <button class="btn" id="agree">I agree</button>
+          <a class="link" href="privacy.html">Privacy policy</a>
+        </div>
+      </div>
+      <p class="step-done" id="agreed">You agreed to voice recording</p>
+    </section>
+
+    <section class="step" id="step2" data-state="waiting">
+      <div class="badge"><b>2</b><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></div>
+      <div class="step-body">
+        <h2>Allow the microphone in Chrome</h2>
+        <p class="step-text" id="micText">Chrome has its own permission for the microphone. Click Ask Chrome, then Allow.</p>
+        <div class="row"><button class="btn" id="micBtn" disabled>Ask Chrome</button></div>
+        <div class="note" id="micErr" role="alert" hidden>
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 4.5v4.2"/><circle class="dot" cx="8" cy="11.3" r="0.9"/></svg>
+          <span id="micErrText"></span>
+        </div>
+      </div>
+      <p class="step-done" id="micDone">You allowed the microphone in Chrome</p>
+    </section>
+  </div>
+
+  <div class="checks" id="ready" hidden>
+    <div><span class="badge"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span><span>You agreed to voice recording</span></div>
+    <div id="micOk"><span class="badge"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span><span>You allowed the microphone in Chrome</span></div>
+  </div>
+
+  <ol class="how" id="how" hidden>
+    <li>
+      <span class="n">1</span>
+      <div class="txt">
+        <h2>Start a review</h2>
+        <p id="how1"></p>
+        <p class="hint" id="pinLine" hidden>Can't see the icon? Click the puzzle piece in Chrome's toolbar, then the pin next to Show &amp; Tell.</p>
+      </div>
+      <div class="pic" aria-hidden="true"><div class="fake-btn">Start review</div><div class="keys" id="startKeys" hidden></div></div>
+    </li>
+    <li>
+      <span class="n">2</span>
+      <div class="txt">
+        <h2>Talk and click</h2>
+        <p id="how2"></p>
+      </div>
+      <div class="pic talk" aria-hidden="true"><div class="target">Start free</div><div class="toast">Note 1 saved</div></div>
+    </li>
+    <li>
+      <span class="n">3</span>
+      <div class="txt">
+        <h2>Stop</h2>
+        <p id="how3"></p>
+      </div>
+      <div class="pic" aria-hidden="true"><div class="prog">Turning your voice into text: part 2 of 3</div><div class="bar"><i></i></div></div>
+    </li>
+    <li>
+      <span class="n">4</span>
+      <div class="txt">
+        <h2>Hand it to your agent</h2>
+        <p>Click Copy for your agent. That copies one line that points your agent to every note and screenshot. Paste it into Claude Code, Cursor or another agent that works on this computer.</p>
+      </div>
+      <div class="pic one" aria-hidden="true"><div class="fake-btn">Copy for your agent</div></div>
+    </li>
+  </ol>
+
+  <footer class="foot" id="foot" hidden>
+    <p>Reviews are saved in Downloads/Show and Tell. The newest one is always latest.md.</p>
+    <p id="macLine" hidden>The first time your agent opens a review, macOS may ask whether Terminal or your code editor can read your Downloads folder. Allow it.</p>
+  </footer>
+</main>
+<script type="module" src="dist/onboarding.js"></script>
+</body></html>

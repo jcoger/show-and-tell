@@ -1,0 +1,19 @@
+{
+  "name": "show-and-tell",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Show your coding agent what you mean on any web page: hold Control, click, and talk.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "fetch-model": "node scripts/fetch-model.mjs",
+    "build": "node build.mjs",
+    "package": "node scripts/package.mjs",
+    "test": "node test/zip.test.mjs && node test/match.test.mjs && node test/render.test.mjs",
+    "e2e": "node test/e2e.mjs"
+  },
+  "devDependencies": {
+    "@huggingface/transformers": "4.3.2",
+    "esbuild": "0.28.2"
+  }
+}

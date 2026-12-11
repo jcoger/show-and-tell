@@ -1,0 +1,1798 @@
+{
+  "about": "Shared spec for match.js: each case is a session, marks and either a Hex transcript (line path) or transcriber words (word path), with checks on the match() result. The first five cases are the 17 checks of test/test_match.py. Run: node test/match.test.mjs",
+  "cases": [
+    {
+      "name": "basic: forward window, commentary, intro, computer audio ignored",
+      "from": "test_match.py",
+      "session": {
+        "startedAt": 0,
+        "stoppedAt": 50000
+      },
+      "marks": [
+        {
+          "n": 1,
+          "t": 10000
+        },
+        {
+          "n": 2,
+          "t": 25000
+        },
+        {
+          "n": 3,
+          "t": 40000
+        }
+      ],
+      "transcript": {
+        "meeting": {
+          "timestamp_ms": 0
+        },
+        "entries": [
+          {
+            "start_ms": 2000,
+            "end_ms": 5000,
+            "text": "intro talk",
+            "source": "microphone"
+          },
+          {
+            "start_ms": 6000,
+            "end_ms": 9500,
+            "text": "this headline is heavy",
+            "source": "microphone"
+          },
+          {
+            "start_ms": 11000,
+            "end_ms": 14000,
+            "text": "and lighter please",
+            "source": "microphone"
+          },
+          {
+            "start_ms": 15000,
+            "end_ms": 16000,
+            "text": "music",
+            "source": "system"
+          },
+          {
+            "start_ms": 20000,
+            "end_ms": 23000,
+            "text": "this button",
+            "source": "microphone"
+          },
+          {
+            "start_ms": 24000,
+            "end_ms": 27000,
+            "text": "is cramped",
+            "source": "microphone"
+          },
+          {
+            "start_ms": 30000,
+            "end_ms": 33000,
+            "text": "padding too",
+            "source": "microphone"
+          },
+          {
+            "start_ms": 38500,
+            "end_ms": 41000,
+            "text": "whole view feels off",
+            "source": "microphone"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "label": "mark 1: line ending 0.5 s before the click, then commentary after it",
+          "path": "notes.0.words",
+          "equals": "this headline is heavy and lighter please"
+        },
+        {
+          "label": "mark 2: line ending 2 s before the click, the line the click lands in, commentary",
+          "path": "notes.1.words",
+          "equals": "this button is cramped padding too"
+        },
+        {
+          "label": "mark 3: click lands mid-line",
+          "path": "notes.2.words",
+          "equals": "whole view feels off"
+        },
+        {
+          "label": "intro: speech before any click",
+          "path": "intro",
+          "equals": "intro talk"
+        },
+        {
+          "label": "matched on the microphone",
+          "path": "sources",
+          "equals": "microphone"
+        },
+        {
+          "label": "no warning",
+          "path": "warning",
+          "equals": null
+        }
+      ]
+    },
+    {
+      "name": "no microphone speech: warn, match nothing, keep the line in the timeline",
+      "from": "test_match.py",
+      "session": {
+        "startedAt": 0,
+        "stoppedAt": 50000
+      },
+      "marks": [
+        {
+          "n": 1,
+          "t": 10000
+        },
+        {
+          "n": 2,
+          "t": 25000
+        },
+        {
+          "n": 3,
+          "t": 40000
+        }
+      ],
+      "transcript": {
+        "meeting": {
+          "timestamp_ms": 0
+        },
+        "entries": [
+          {
+            "start_ms": 6000,
+            "end_ms": 9000,
+            "text": "x",
+            "source": "system"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "label": "warns",
+          "path": "warning",
+          "truthy": true
+        },
+        {
+          "label": "no words on any note",
+          "path": "notes.*.words",
+          "equals": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "label": "timeline keeps the computer-audio line",
+          "path": "timeline.length",
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "name": "first real review (2026-12-08): timings kept, words neutral",
+      "from": "test_match.py",
+      "session": {
+        "startedAt": 0,
+        "stoppedAt": 100000
+      },
+      "marks": [
+        {
+          "n": 3,
+          "t": 25400,
+          "info": {
+            "kind": "element",
+            "selector": "div.menu"
+          },
+          "page": {
+            "url": "https://x.test/"
+          }
+        },
+        {
+          "n": 4,
+          "t": 39700,
+          "info": {
+            "kind": "element",
+            "selector": "p.sub"
+          },
+          "page": {
+            "url": "https://x.test/"
+          }
+        },
+        {
+          "n": 5,
+          "t": 56200,
+          "info": {
+            "kind": "element",
+            "selector": "section.care"
+          },
+          "page": {
+            "url": "https://x.test/"
+          }
+        },
+        {
+          "n": 6,
+          "t": 75400,
+          "info": {
+            "kind": "element",
+            "selector": "section.quotes"
+          },
+          "page": {
+            "url": "https://x.test/"
+          }
+        }
+      ],
+      "transcript": {
+        "meeting": {
+          "timestamp_ms": 0
+        },
+        "entries": [
+          {
+            "start_ms": 34200,
+            "end_ms": 35800,
+            "text": "toggle faint font spacing avatar",
+            "source": "microphone"
+          },
+          {
+            "start_ms": 36400,
+            "end_ms": 36900,
+            "text": "link.",
+            "source": "microphone"
+          },
+          {
+            "start_ms": 38600,
+            "end_ms": 46000,
+            "text": "Font card, soft here, then wide plain heading card.",
+            "source": "microphone"
+          },
+          {
+            "start_ms": 68200,
+            "end_ms": 68800,
+            "text": "plain border is",
+            "source": "microphone"
+          },
+          {
+            "start_ms": 69600,
+            "end_ms": 76400,
+            "text": "faint quiet busy.",
+            "source": "microphone"
+          },
+          {
+            "start_ms": 76500,
+            "end_ms": 77100,
+            "text": "This loose.",
+            "source": "microphone"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "label": "mark 3: run-on \"link.\" stays though click 4 lands 2.8 s later",
+          "path": "notes.0.words",
+          "equals": "toggle faint font spacing avatar link."
+        },
+        {
+          "label": "mark 4",
+          "path": "notes.1.words",
+          "equals": "Font card, soft here, then wide plain heading card."
+        },
+        {
+          "label": "mark 5: run-on stays though Hex padded its end by 5 s",
+          "path": "notes.2.words",
+          "equals": "plain border is faint quiet busy."
+        },
+        {
+          "label": "mark 6",
+          "path": "notes.3.words",
+          "equals": "This loose."
+        }
+      ]
+    },
+    {
+      "name": "deictic guard: a run-on that points at something new is not pulled back",
+      "from": "test_match.py",
+      "session": {
+        "startedAt": 0,
+        "stoppedAt": 30000
+      },
+      "marks": [
+        {
+          "n": 1,
+          "t": 2000,
+          "info": {
+            "kind": "element",
+            "selector": "h1"
+          },
+          "page": {
+            "url": "https://x.test/"
+          }
+        },
+        {
+          "n": 2,
+          "t": 8500,
+          "info": {
+            "kind": "element",
+            "selector": "button"
+          },
+          "page": {
+            "url": "https://x.test/"
+          }
+        }
+      ],
+      "transcript": {
+        "meeting": {
+          "timestamp_ms": 0
+        },
+        "entries": [
+          {
+            "start_ms": 3000,
+            "end_ms": 4500,
+            "text": "the header is heavy",
+            "source": "microphone"
+          },
+          {
+            "start_ms": 5000,
+            "end_ms": 5800,
+            "text": "and this button",
+            "source": "microphone"
+          },
+          {
+            "start_ms": 9000,
+            "end_ms": 10000,
+            "text": "is cramped",
+            "source": "microphone"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "label": "\"and this button\" goes forward to the button",
+          "path": "notes.*.words",
+          "equals": [
+            "the header is heavy",
+            "and this button is cramped"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "repeat clicks on one element merge; a different element does not",
+      "from": "test_match.py",
+      "session": {
+        "startedAt": 0,
+        "stoppedAt": 30000
+      },
+      "marks": [
+        {
+          "n": 2,
+          "t": 22500,
+          "info": {
+            "kind": "element",
+            "selector": "div.menu"
+          },
+          "page": {
+            "url": "https://x.test/"
+          }
+        },
+        {
+          "n": 3,
+          "t": 25400,
+          "info": {
+            "kind": "element",
+            "selector": "div.menu"
+          },
+          "page": {
+            "url": "https://x.test/"
+          }
+        },
+        {
+          "n": 4,
+          "t": 27000,
+          "info": {
+            "kind": "element",
+            "selector": "p.sub"
+          },
+          "page": {
+            "url": "https://x.test/"
+          }
+        }
+      ],
+      "transcript": {
+        "meeting": {
+          "timestamp_ms": 0
+        },
+        "entries": [
+          {
+            "start_ms": 24000,
+            "end_ms": 25200,
+            "text": "This menu link",
+            "source": "microphone"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "label": "note 1 is marks 2 and 3, two clicks",
+          "path": "notes.0",
+          "has": {
+            "n": 1,
+            "marks": [
+              2,
+              3
+            ],
+            "clicks": 2
+          }
+        },
+        {
+          "label": "note 2 is mark 4, one click",
+          "path": "notes.1",
+          "has": {
+            "n": 2,
+            "marks": [
+              4
+            ],
+            "clicks": 1
+          }
+        },
+        {
+          "label": "the merged note keeps the words",
+          "path": "notes.0.words",
+          "equals": "This menu link"
+        }
+      ]
+    },
+    {
+      "name": "words: a pause Whisper hid inside a long word still cuts the line; the tail runs on back",
+      "from": "reference review, \"This weight\" (spike results)",
+      "session": {
+        "startedAt": 0,
+        "stoppedAt": 20000
+      },
+      "marks": [
+        {
+          "n": 1,
+          "t": 500,
+          "info": {
+            "kind": "element",
+            "selector": "section.peach"
+          },
+          "page": {
+            "url": "https://x.test/"
+          }
+        },
+        {
+          "n": 2,
+          "t": 8000,
+          "info": {
+            "kind": "element",
+            "selector": "div.quote"
+          },
+          "page": {
+            "url": "https://x.test/"
+          }
+        }
+      ],
+      "words": [
+        {
+          "at": 1000,
+          "until": 1300,
+          "text": "This"
+        },
+        {
+          "at": 1300,
+          "until": 2800,
+          "text": "loose"
+        },
+        {
+          "at": 2800,
+          "until": 2980,
+          "text": "feels"
+        },
+        {
+          "at": 3000,
+          "until": 3180,
+          "text": "link"
+        },
+        {
+          "at": 3200,
+          "until": 3380,
+          "text": "busy"
+        },
+        {
+          "at": 3400,
+          "until": 3580,
+          "text": "padding"
+        },
+        {
+          "at": 3600,
+          "until": 3780,
+          "text": "avatar"
+        },
+        {
+          "at": 3800,
+          "until": 3980,
+          "text": "is"
+        },
+        {
+          "at": 4000,
+          "until": 4180,
+          "text": "crisp"
+        },
+        {
+          "at": 4200,
+          "until": 4380,
+          "text": "gutter"
+        },
+        {
+          "at": 4400,
+          "until": 4580,
+          "text": "plain"
+        },
+        {
+          "at": 4600,
+          "until": 5100,
+          "text": "colour."
+        },
+        {
+          "at": 8200,
+          "until": 8330,
+          "text": "padding"
+        },
+        {
+          "at": 8350,
+          "until": 8480,
+          "text": "this"
+        },
+        {
+          "at": 8500,
+          "until": 8630,
+          "text": "border"
+        },
+        {
+          "at": 8650,
+          "until": 8780,
+          "text": "chip"
+        },
+        {
+          "at": 8800,
+          "until": 8930,
+          "text": "banner"
+        },
+        {
+          "at": 8950,
+          "until": 9080,
+          "text": "card."
+        }
+      ],
+      "checks": [
+        {
+          "label": "cut after \"loose\": its 1.5 s span counts as 0.6 s, then a 0.9 s pause",
+          "path": "lines.0.text",
+          "equals": "This loose"
+        },
+        {
+          "label": "the tail ends 2.9 s before click 2 and runs on, so it stays with click 1",
+          "path": "notes.0.words",
+          "equals": "This loose feels link busy padding avatar is crisp gutter plain colour."
+        },
+        {
+          "label": "click 2 keeps what follows it",
+          "path": "notes.1.words",
+          "equals": "padding this border chip banner card."
+        },
+        {
+          "label": "word path used",
+          "path": "matcher",
+          "equals": "words"
+        }
+      ]
+    },
+    {
+      "name": "words: a click made while a new thought is said does not reach back to the line before",
+      "from": "heart review, first click (intro): the click lands 30 ms into the last word",
+      "session": {
+        "startedAt": 0,
+        "stoppedAt": 20000
+      },
+      "marks": [
+        {
+          "n": 1,
+          "t": 4830,
+          "info": {
+            "kind": "element",
+            "selector": "div.area"
+          },
+          "page": {
+            "url": "https://x.test/"
+          }
+        }
+      ],
+      "words": [
+        {
+          "at": 1000,
+          "until": 1180,
+          "text": "avatar"
+        },
+        {
+          "at": 1200,
+          "until": 1380,
+          "text": "this"
+        },
+        {
+          "at": 1400,
+          "until": 1580,
+          "text": "is"
+        },
+        {
+          "at": 1600,
+          "until": 1780,
+          "text": "slider"
+        },
+        {
+          "at": 1800,
+          "until": 1980,
+          "text": "plain"
+        },
+        {
+          "at": 2000,
+          "until": 2180,
+          "text": "avatar"
+        },
+        {
+          "at": 2200,
+          "until": 4300,
+          "text": "pages"
+        },
+        {
+          "at": 4400,
+          "until": 4550,
+          "text": "weight"
+        },
+        {
+          "at": 4600,
+          "until": 4750,
+          "text": "this"
+        },
+        {
+          "at": 4800,
+          "until": 5000,
+          "text": "padding."
+        }
+      ],
+      "checks": [
+        {
+          "label": "the line before stays in the intro, though it ends 1.9 s before the click",
+          "path": "intro",
+          "equals": "avatar this is slider plain avatar pages"
+        },
+        {
+          "label": "the click goes to the line it lands in",
+          "path": "notes.0.words",
+          "equals": "weight this padding."
+        }
+      ]
+    },
+    {
+      "name": "words: a line ending within 1 s of its click is not pulled back as a run-on",
+      "from": "blog review B2, heart review H10",
+      "session": {
+        "startedAt": 0,
+        "stoppedAt": 20000
+      },
+      "marks": [
+        {
+          "n": 1,
+          "t": 200,
+          "info": {
+            "kind": "element",
+            "selector": "article"
+          },
+          "page": {
+            "url": "https://x.test/"
+          }
+        },
+        {
+          "n": 2,
+          "t": 5000,
+          "info": {
+            "kind": "element",
+            "selector": "section.plans"
+          },
+          "page": {
+            "url": "https://x.test/"
+          }
+        }
+      ],
+      "words": [
+        {
+          "at": 500,
+          "until": 630,
+          "text": "padding"
+        },
+        {
+          "at": 800,
+          "until": 930,
+          "text": "card"
+        },
+        {
+          "at": 1100,
+          "until": 1230,
+          "text": "plain"
+        },
+        {
+          "at": 1400,
+          "until": 1530,
+          "text": "colour"
+        },
+        {
+          "at": 2500,
+          "until": 2630,
+          "text": "heavy"
+        },
+        {
+          "at": 3000,
+          "until": 3130,
+          "text": "tight"
+        },
+        {
+          "at": 3500,
+          "until": 3630,
+          "text": "font"
+        },
+        {
+          "at": 4000,
+          "until": 4130,
+          "text": "padding"
+        },
+        {
+          "at": 4500,
+          "until": 4630,
+          "text": "gutter"
+        },
+        {
+          "at": 5800,
+          "until": 5930,
+          "text": "busy"
+        },
+        {
+          "at": 6000,
+          "until": 6130,
+          "text": "plain"
+        },
+        {
+          "at": 6200,
+          "until": 6330,
+          "text": "header"
+        },
+        {
+          "at": 6400,
+          "until": 6530,
+          "text": "colour"
+        },
+        {
+          "at": 6600,
+          "until": 6730,
+          "text": "border"
+        },
+        {
+          "at": 6800,
+          "until": 6930,
+          "text": "is"
+        },
+        {
+          "at": 7000,
+          "until": 7130,
+          "text": "link."
+        }
+      ],
+      "checks": [
+        {
+          "label": "click 1 keeps the earlier line",
+          "path": "notes.0.words",
+          "equals": "padding card plain colour"
+        },
+        {
+          "label": "\"heavy tight font padding gutter\" ends 0.4 s before click 2 and stays with it",
+          "path": "notes.1.words",
+          "equals": "heavy tight font padding gutter busy plain header colour border is link."
+        }
+      ]
+    },
+    {
+      "name": "words: a click inside a line splits it; words after the second click go to the second click",
+      "from": "amendment 4, H7",
+      "session": {
+        "startedAt": 0,
+        "stoppedAt": 20000
+      },
+      "marks": [
+        {
+          "n": 1,
+          "t": 1700,
+          "info": {
+            "kind": "element",
+            "selector": "header"
+          },
+          "page": {
+            "url": "https://x.test/"
+          }
+        },
+        {
+          "n": 2,
+          "t": 2120,
+          "info": {
+            "kind": "element",
+            "selector": "footer"
+          },
+          "page": {
+            "url": "https://x.test/"
+          }
+        }
+      ],
+      "words": [
+        {
+          "at": 1000,
+          "until": 1130,
+          "text": "okay"
+        },
+        {
+          "at": 1150,
+          "until": 1280,
+          "text": "the"
+        },
+        {
+          "at": 1300,
+          "until": 1430,
+          "text": "header"
+        },
+        {
+          "at": 1450,
+          "until": 1580,
+          "text": "is"
+        },
+        {
+          "at": 1600,
+          "until": 1730,
+          "text": "heavy"
+        },
+        {
+          "at": 1750,
+          "until": 1880,
+          "text": "and"
+        },
+        {
+          "at": 1900,
+          "until": 2030,
+          "text": "the"
+        },
+        {
+          "at": 2050,
+          "until": 2180,
+          "text": "footer"
+        },
+        {
+          "at": 2200,
+          "until": 2330,
+          "text": "is"
+        },
+        {
+          "at": 2350,
+          "until": 2480,
+          "text": "cramped"
+        }
+      ],
+      "checks": [
+        {
+          "label": "click 1 gets the words up to it",
+          "path": "notes.0.words",
+          "equals": "okay the header is heavy"
+        },
+        {
+          "label": "click 2 gets the words from it on",
+          "path": "notes.1.words",
+          "equals": "and the footer is cramped"
+        }
+      ]
+    },
+    {
+      "name": "words: \"these two ...\" just after a click, with a click inside it, covers both clicks in one note",
+      "from": "real review 2026-12-08: \"These two sections ...\" began 0.6 s after click 1, click 2 came 1 s in, note 1 came out empty",
+      "session": {
+        "startedAt": 0,
+        "stoppedAt": 20000
+      },
+      "marks": [
+        {
+          "n": 1,
+          "t": 1000,
+          "info": {
+            "kind": "element",
+            "selector": "div.left",
+            "label": "div.left: \"x\""
+          },
+          "page": {
+            "url": "https://x.test/"
+          }
+        },
+        {
+          "n": 2,
+          "t": 2600,
+          "info": {
+            "kind": "element",
+            "selector": "div.right",
+            "label": "div.right: \"x\""
+          },
+          "page": {
+            "url": "https://x.test/"
+          }
+        }
+      ],
+      "words": [
+        {
+          "at": 1600,
+          "until": 1750,
+          "text": "these"
+        },
+        {
+          "at": 1760,
+          "until": 1900,
+          "text": "two"
+        },
+        {
+          "at": 1920,
+          "until": 2100,
+          "text": "cards"
+        },
+        {
+          "at": 2120,
+          "until": 2300,
+          "text": "feel"
+        },
+        {
+          "at": 2700,
+          "until": 2900,
+          "text": "crowded"
+        },
+        {
+          "at": 2920,
+          "until": 3200,
+          "text": "together"
+        }
+      ],
+      "checks": [
+        {
+          "label": "one note",
+          "path": "notes.length",
+          "equals": 1
+        },
+        {
+          "label": "it holds both clicks",
+          "path": "notes.0.marks",
+          "equals": [
+            1,
+            2
+          ]
+        },
+        {
+          "label": "it shows both elements",
+          "path": "notes.0.elements.*.info.selector",
+          "equals": [
+            "div.left",
+            "div.right"
+          ]
+        },
+        {
+          "label": "it has the whole line",
+          "path": "notes.0.words",
+          "equals": "these two cards feel crowded together"
+        },
+        {
+          "label": "the pointer is kept as said",
+          "path": "notes.0.pointer",
+          "equals": "these two"
+        }
+      ]
+    },
+    {
+      "name": "words: the same timing without a plural pointer keeps two notes",
+      "from": "real review 2026-12-08: \"These two sections ...\" began 0.6 s after click 1, click 2 came 1 s in, note 1 came out empty",
+      "session": {
+        "startedAt": 0,
+        "stoppedAt": 20000
+      },
+      "marks": [
+        {
+          "n": 1,
+          "t": 1000,
+          "info": {
+            "kind": "element",
+            "selector": "div.left",
+            "label": "div.left: \"x\""
+          },
+          "page": {
+            "url": "https://x.test/"
+          }
+        },
+        {
+          "n": 2,
+          "t": 2600,
+          "info": {
+            "kind": "element",
+            "selector": "div.right",
+            "label": "div.right: \"x\""
+          },
+          "page": {
+            "url": "https://x.test/"
+          }
+        }
+      ],
+      "words": [
+        {
+          "at": 1600,
+          "until": 1750,
+          "text": "the"
+        },
+        {
+          "at": 1760,
+          "until": 1900,
+          "text": "two"
+        },
+        {
+          "at": 1920,
+          "until": 2100,
+          "text": "cards"
+        },
+        {
+          "at": 2120,
+          "until": 2300,
+          "text": "feel"
+        },
+        {
+          "at": 2700,
+          "until": 2900,
+          "text": "crowded"
+        },
+        {
+          "at": 2920,
+          "until": 3200,
+          "text": "together"
+        }
+      ],
+      "checks": [
+        {
+          "label": "two notes",
+          "path": "notes.length",
+          "equals": 2
+        },
+        {
+          "label": "the line goes to click 2",
+          "path": "notes.1.words",
+          "equals": "the two cards feel crowded together"
+        }
+      ]
+    },
+    {
+      "name": "words: a plural line starting more than 1.5 s after the earlier click keeps two notes",
+      "from": "real review 2026-12-08: \"These two sections ...\" began 0.6 s after click 1, click 2 came 1 s in, note 1 came out empty",
+      "session": {
+        "startedAt": 0,
+        "stoppedAt": 20000
+      },
+      "marks": [
+        {
+          "n": 1,
+          "t": 0,
+          "info": {
+            "kind": "element",
+            "selector": "div.left",
+            "label": "div.left: \"x\""
+          },
+          "page": {
+            "url": "https://x.test/"
+          }
+        },
+        {
+          "n": 2,
+          "t": 2600,
+          "info": {
+            "kind": "element",
+            "selector": "div.right",
+            "label": "div.right: \"x\""
+          },
+          "page": {
+            "url": "https://x.test/"
+          }
+        }
+      ],
+      "words": [
+        {
+          "at": 1600,
+          "until": 1750,
+          "text": "these"
+        },
+        {
+          "at": 1760,
+          "until": 1900,
+          "text": "two"
+        },
+        {
+          "at": 1920,
+          "until": 2100,
+          "text": "cards"
+        },
+        {
+          "at": 2120,
+          "until": 2300,
+          "text": "feel"
+        },
+        {
+          "at": 2700,
+          "until": 2900,
+          "text": "crowded"
+        },
+        {
+          "at": 2920,
+          "until": 3200,
+          "text": "together"
+        }
+      ],
+      "checks": [
+        {
+          "label": "two notes",
+          "path": "notes.length",
+          "equals": 2
+        },
+        {
+          "label": "click 1 has no words",
+          "path": "notes.0.words",
+          "equals": ""
+        }
+      ]
+    },
+    {
+      "name": "words: an earlier click that already has words still merges; its words join the note",
+      "from": "real review 2026-12-08: \"These two sections ...\" began 0.6 s after click 1, click 2 came 1 s in, note 1 came out empty",
+      "session": {
+        "startedAt": 0,
+        "stoppedAt": 20000
+      },
+      "marks": [
+        {
+          "n": 1,
+          "t": 1000,
+          "info": {
+            "kind": "element",
+            "selector": "div.left",
+            "label": "div.left: \"x\""
+          },
+          "page": {
+            "url": "https://x.test/"
+          }
+        },
+        {
+          "n": 2,
+          "t": 2600,
+          "info": {
+            "kind": "element",
+            "selector": "div.right",
+            "label": "div.right: \"x\""
+          },
+          "page": {
+            "url": "https://x.test/"
+          }
+        }
+      ],
+      "words": [
+        {
+          "at": 100,
+          "until": 250,
+          "text": "this"
+        },
+        {
+          "at": 260,
+          "until": 450,
+          "text": "header"
+        },
+        {
+          "at": 460,
+          "until": 550,
+          "text": "is"
+        },
+        {
+          "at": 560,
+          "until": 800,
+          "text": "heavy"
+        },
+        {
+          "at": 1600,
+          "until": 1750,
+          "text": "these"
+        },
+        {
+          "at": 1760,
+          "until": 1900,
+          "text": "two"
+        },
+        {
+          "at": 1920,
+          "until": 2100,
+          "text": "cards"
+        },
+        {
+          "at": 2120,
+          "until": 2300,
+          "text": "feel"
+        },
+        {
+          "at": 2700,
+          "until": 2900,
+          "text": "crowded"
+        },
+        {
+          "at": 2920,
+          "until": 3200,
+          "text": "together"
+        }
+      ],
+      "checks": [
+        {
+          "label": "one note",
+          "path": "notes.length",
+          "equals": 1
+        },
+        {
+          "label": "it holds both clicks",
+          "path": "notes.0.marks",
+          "equals": [
+            1,
+            2
+          ]
+        },
+        {
+          "label": "both lines are in it",
+          "path": "notes.0.words",
+          "equals": "this header is heavy these two cards feel crowded together"
+        }
+      ]
+    },
+    {
+      "name": "words: filler said just before the first click does not block the merge",
+      "from": "real review 2026-12-08: \"These two sections ...\" began 0.6 s after click 1, click 2 came 1 s in, note 1 came out empty",
+      "session": {
+        "startedAt": 0,
+        "stoppedAt": 20000
+      },
+      "marks": [
+        {
+          "n": 1,
+          "t": 1000,
+          "info": {
+            "kind": "element",
+            "selector": "div.left",
+            "label": "div.left: \"x\""
+          },
+          "page": {
+            "url": "https://x.test/"
+          }
+        },
+        {
+          "n": 2,
+          "t": 2600,
+          "info": {
+            "kind": "element",
+            "selector": "div.right",
+            "label": "div.right: \"x\""
+          },
+          "page": {
+            "url": "https://x.test/"
+          }
+        }
+      ],
+      "words": [
+        {
+          "at": 300,
+          "until": 500,
+          "text": "okay"
+        },
+        {
+          "at": 1600,
+          "until": 1750,
+          "text": "these"
+        },
+        {
+          "at": 1760,
+          "until": 1900,
+          "text": "two"
+        },
+        {
+          "at": 1920,
+          "until": 2100,
+          "text": "cards"
+        },
+        {
+          "at": 2120,
+          "until": 2300,
+          "text": "feel"
+        },
+        {
+          "at": 2700,
+          "until": 2900,
+          "text": "crowded"
+        },
+        {
+          "at": 2920,
+          "until": 3200,
+          "text": "together"
+        }
+      ],
+      "checks": [
+        {
+          "label": "one note",
+          "path": "notes.length",
+          "equals": 1
+        },
+        {
+          "label": "it holds both clicks",
+          "path": "notes.0.marks",
+          "equals": [
+            1,
+            2
+          ]
+        },
+        {
+          "label": "the filler and the line are in it",
+          "path": "notes.0.words",
+          "equals": "okay these two cards feel crowded together"
+        }
+      ]
+    },
+    {
+      "name": "words: a plural word said after the click inside the line does not merge",
+      "from": "real review 2026-12-08: \"These two sections ...\" began 0.6 s after click 1, click 2 came 1 s in, note 1 came out empty",
+      "session": {
+        "startedAt": 0,
+        "stoppedAt": 20000
+      },
+      "marks": [
+        {
+          "n": 1,
+          "t": 1000,
+          "info": {
+            "kind": "element",
+            "selector": "div.left",
+            "label": "div.left: \"x\""
+          },
+          "page": {
+            "url": "https://x.test/"
+          }
+        },
+        {
+          "n": 2,
+          "t": 2600,
+          "info": {
+            "kind": "element",
+            "selector": "div.right",
+            "label": "div.right: \"x\""
+          },
+          "page": {
+            "url": "https://x.test/"
+          }
+        }
+      ],
+      "words": [
+        {
+          "at": 1600,
+          "until": 1750,
+          "text": "the"
+        },
+        {
+          "at": 1920,
+          "until": 2100,
+          "text": "cards"
+        },
+        {
+          "at": 2120,
+          "until": 2300,
+          "text": "feel"
+        },
+        {
+          "at": 2700,
+          "until": 2900,
+          "text": "both"
+        },
+        {
+          "at": 2920,
+          "until": 3200,
+          "text": "crowded"
+        }
+      ],
+      "checks": [
+        {
+          "label": "two notes",
+          "path": "notes.length",
+          "equals": 2
+        }
+      ]
+    },
+    {
+      "name": "words: a line about the whole page is listed in wholePage and stays in its note",
+      "from": "real review 2026-12-08: page-level remarks landed inside element notes",
+      "session": {
+        "startedAt": 0,
+        "stoppedAt": 20000
+      },
+      "marks": [
+        {
+          "n": 1,
+          "t": 1000,
+          "info": {
+            "kind": "element",
+            "selector": "section.band"
+          },
+          "page": {
+            "url": "https://x.test/"
+          }
+        }
+      ],
+      "words": [
+        {
+          "at": 1200,
+          "until": 1300,
+          "text": "this"
+        },
+        {
+          "at": 1310,
+          "until": 1500,
+          "text": "band"
+        },
+        {
+          "at": 1510,
+          "until": 1600,
+          "text": "is"
+        },
+        {
+          "at": 1610,
+          "until": 1900,
+          "text": "random."
+        },
+        {
+          "at": 3000,
+          "until": 3100,
+          "text": "this"
+        },
+        {
+          "at": 3110,
+          "until": 3300,
+          "text": "page"
+        },
+        {
+          "at": 3310,
+          "until": 3500,
+          "text": "feels"
+        },
+        {
+          "at": 3510,
+          "until": 3900,
+          "text": "unfinished."
+        }
+      ],
+      "checks": [
+        {
+          "label": "one whole-page line",
+          "path": "wholePage.*.text",
+          "equals": [
+            "this page feels unfinished."
+          ]
+        },
+        {
+          "label": "it names the note it stays in",
+          "path": "wholePage.0.notes",
+          "equals": [
+            1
+          ]
+        },
+        {
+          "label": "the note keeps both lines",
+          "path": "notes.0.words",
+          "equals": "this band is random. this page feels unfinished."
+        }
+      ]
+    },
+    {
+      "name": "words: click, then talk: a fragment before the click and the commentary after each click stay with that click",
+      "from": "real review 2026-12-10: clicked mid-sentence, then commented; same timing, made-up words",
+      "session": {
+        "startedAt": 0,
+        "stoppedAt": 33000
+      },
+      "marks": [
+        {
+          "n": 1,
+          "t": 21450,
+          "info": {
+            "kind": "element",
+            "selector": "h2.one"
+          },
+          "page": {
+            "url": "https://x.test/"
+          }
+        },
+        {
+          "n": 2,
+          "t": 24070,
+          "info": {
+            "kind": "element",
+            "selector": "p.two"
+          },
+          "page": {
+            "url": "https://x.test/"
+          }
+        },
+        {
+          "n": 3,
+          "t": 26930,
+          "info": {
+            "kind": "element",
+            "selector": "h3.three"
+          },
+          "page": {
+            "url": "https://x.test/"
+          }
+        }
+      ],
+      "words": [
+        {
+          "at": 20460,
+          "until": 22880,
+          "text": "Look"
+        },
+        {
+          "at": 22880,
+          "until": 23120,
+          "text": "at"
+        },
+        {
+          "at": 23120,
+          "until": 23420,
+          "text": "all"
+        },
+        {
+          "at": 23420,
+          "until": 23620,
+          "text": "of"
+        },
+        {
+          "at": 23620,
+          "until": 24340,
+          "text": "that."
+        },
+        {
+          "at": 24440,
+          "until": 25120,
+          "text": "and"
+        },
+        {
+          "at": 25120,
+          "until": 25460,
+          "text": "that"
+        },
+        {
+          "at": 25460,
+          "until": 25480,
+          "text": "too."
+        },
+        {
+          "at": 27740,
+          "until": 28200,
+          "text": "Same"
+        },
+        {
+          "at": 28260,
+          "until": 30950,
+          "text": "again."
+        }
+      ],
+      "checks": [
+        {
+          "label": "the fragment and the words after it finish one sentence in note 1",
+          "path": "notes.0.words",
+          "equals": "Look at all of that."
+        },
+        {
+          "label": "a line nearer the click before it than the click after it goes to the click before",
+          "path": "notes.1.words",
+          "equals": "and that too."
+        },
+        {
+          "label": "words after the last click stay with it",
+          "path": "notes.2.words",
+          "equals": "Same again."
+        },
+        {
+          "label": "nothing is left in the intro",
+          "path": "intro",
+          "equals": ""
+        }
+      ]
+    },
+    {
+      "name": "words: talk, then click: a new clause after the click is not pulled back onto it (comma)",
+      "from": "reviewer case 2026-12-10 against the bridge rule (5): 1 s pause, then the click, then a new clause; made-up words",
+      "session": {
+        "startedAt": 0,
+        "stoppedAt": 16000
+      },
+      "marks": [
+        {
+          "n": 1,
+          "t": 11700,
+          "info": {
+            "kind": "element",
+            "selector": "header"
+          },
+          "page": {
+            "url": "https://x.test/"
+          }
+        },
+        {
+          "n": 2,
+          "t": 14200,
+          "info": {
+            "kind": "element",
+            "selector": "nav"
+          },
+          "page": {
+            "url": "https://x.test/"
+          }
+        }
+      ],
+      "words": [
+        {
+          "at": 10000,
+          "until": 10200,
+          "text": "The"
+        },
+        {
+          "at": 10200,
+          "until": 10600,
+          "text": "header"
+        },
+        {
+          "at": 10600,
+          "until": 10900,
+          "text": "feels"
+        },
+        {
+          "at": 10900,
+          "until": 11000,
+          "text": "heavy,"
+        },
+        {
+          "at": 12000,
+          "until": 12200,
+          "text": "and"
+        },
+        {
+          "at": 12200,
+          "until": 12350,
+          "text": "the"
+        },
+        {
+          "at": 12350,
+          "until": 13000,
+          "text": "navigation"
+        },
+        {
+          "at": 13000,
+          "until": 13150,
+          "text": "is"
+        },
+        {
+          "at": 13150,
+          "until": 13800,
+          "text": "cramped"
+        }
+      ],
+      "checks": [
+        {
+          "label": "the finished clause stays with the click after it",
+          "path": "notes.0.words",
+          "equals": "The header feels heavy,"
+        },
+        {
+          "label": "the 'and ...' clause goes to the next click",
+          "path": "notes.1.words",
+          "equals": "and the navigation is cramped"
+        }
+      ]
+    },
+    {
+      "name": "words: talk, then click: a new clause after the click is not pulled back onto it (no comma)",
+      "from": "reviewer case 2026-12-10 against the bridge rule (5): 1 s pause, then the click, then a new clause; made-up words",
+      "session": {
+        "startedAt": 0,
+        "stoppedAt": 16000
+      },
+      "marks": [
+        {
+          "n": 1,
+          "t": 11700,
+          "info": {
+            "kind": "element",
+            "selector": "header"
+          },
+          "page": {
+            "url": "https://x.test/"
+          }
+        },
+        {
+          "n": 2,
+          "t": 14200,
+          "info": {
+            "kind": "element",
+            "selector": "nav"
+          },
+          "page": {
+            "url": "https://x.test/"
+          }
+        }
+      ],
+      "words": [
+        {
+          "at": 10000,
+          "until": 10200,
+          "text": "The"
+        },
+        {
+          "at": 10200,
+          "until": 10600,
+          "text": "header"
+        },
+        {
+          "at": 10600,
+          "until": 10900,
+          "text": "feels"
+        },
+        {
+          "at": 10900,
+          "until": 11000,
+          "text": "heavy"
+        },
+        {
+          "at": 12000,
+          "until": 12200,
+          "text": "and"
+        },
+        {
+          "at": 12200,
+          "until": 12350,
+          "text": "the"
+        },
+        {
+          "at": 12350,
+          "until": 13000,
+          "text": "navigation"
+        },
+        {
+          "at": 13000,
+          "until": 13150,
+          "text": "is"
+        },
+        {
+          "at": 13150,
+          "until": 13800,
+          "text": "cramped"
+        }
+      ],
+      "checks": [
+        {
+          "label": "the finished clause stays with the click after it",
+          "path": "notes.0.words",
+          "equals": "The header feels heavy"
+        },
+        {
+          "label": "the 'and ...' clause goes to the next click",
+          "path": "notes.1.words",
+          "equals": "and the navigation is cramped"
+        }
+      ]
+    }
+  ]
+}

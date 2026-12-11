@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review</title>
+<style>
+  /* The review itself brings its own styles (render.js); these cover the header and the
+     progress shown while the speech is turned into text. Same tokens as render.js. */
+  :root { color-scheme: light dark; --nt-color-window: #FFFFFF; --nt-color-fill: #F5F5F4; --nt-color-separator: #E3E3E1; --nt-color-label: #1D1D1F; --nt-color-secondary: #6E6E73; --inl-pencil: #2D68B0; --sans: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+  @media (prefers-color-scheme: dark) { :root { --nt-color-window: #1C1C1E; --nt-color-fill: #2C2C2E; --nt-color-separator: #3A3A3C; --nt-color-label: #F5F5F7; --nt-color-secondary: #98989D; --inl-pencil: #6AA0E0; } }
+  body { margin: 0; background: var(--nt-color-window); color: var(--nt-color-label); font: 15px/1.5 var(--sans); }
+  .top { max-width: 720px; margin: 0 auto; padding: 48px 24px 0; }
+  .top h1 { font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 8px; }
+  #progress { color: var(--nt-color-secondary); font-size: 13px; line-height: 18px; margin: 0 0 32px; }
+  .bar { height: 4px; border-radius: 2px; background: var(--nt-color-fill); margin-top: 10px; max-width: 360px; overflow: hidden; }
+  .bar span { display: block; height: 100%; width: 0; background: var(--nt-color-label); transition: width .3s; }
+  @media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }
+  #retry { margin-top: 12px; font: 600 13px/18px var(--sans); padding: 7px 12px; border: 0; border-radius: 8px; background: var(--nt-color-fill); color: var(--nt-color-label); cursor: pointer; }
+  #retry:hover { background: var(--nt-color-separator); }
+  #retry:focus-visible { outline: 2px solid var(--inl-pencil); outline-offset: 2px; }
+  #review { max-width: 720px; margin: 0 auto; padding: 0 24px 96px; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <h1 id="title">Review</h1>
+    <div id="progress">
+      <div id="status">Loading.</div>
+      <div class="bar" id="bar" hidden><span id="barFill"></span></div>
+      <button id="retry" hidden>Try again</button>
+    </div>
+  </div>
+  <div id="review"></div>
+  <script type="module" src="dist/review.js"></script>
+</body></html>

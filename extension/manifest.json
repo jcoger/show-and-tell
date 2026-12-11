@@ -1,0 +1,67 @@
+{
+  "manifest_version": 3,
+  "name": "Show & Tell for AI agents",
+  "short_name": "Show & Tell",
+  "version": "0.2.0",
+  "description": "Show your coding agent what you mean on any web page. Hold Control, click, and talk. It gets every note with a screenshot.",
+  "icons": {
+    "16": "icons/mic-16.png",
+    "32": "icons/mic-32.png",
+    "48": "icons/mic-48.png",
+    "128": "icons/mic-128.png"
+  },
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "scripting",
+    "offscreen",
+    "downloads"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "dist/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["main.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Show & Tell",
+    "default_icon": {
+      "16": "icons/mic-16.png",
+      "32": "icons/mic-32.png"
+    }
+  },
+  "commands": {
+    "toggle-review": {
+      "suggested_key": {
+        "default": "Alt+Shift+R",
+        "mac": "MacCtrl+Shift+R"
+      },
+      "description": "Start or stop a review"
+    },
+    "mark-view": {
+      "suggested_key": {
+        "default": "Alt+Shift+M",
+        "mac": "MacCtrl+Shift+M"
+      },
+      "description": "Save a note of the whole view"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}
